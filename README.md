@@ -187,14 +187,14 @@ This diagram maps the complete student journey from authentication and report cr
 ```mermaid
 flowchart TD
     Start(["🚀 User Opens Application"]) --> AuthCheck{"Has Account?"}
-    AuthCheck -->|"No"| SignUp["📝 Sign Up (frontend/signup.html)"]
-    AuthCheck -->|"Yes"| Login["🔑 Login (frontend/index.html)"]
+    AuthCheck -->|"No"| SignUp["📝 Sign Up (FE/src/pages/Signup.jsx)"]
+    AuthCheck -->|"Yes"| Login["🔑 Login (FE/src/pages/Login.jsx)"]
     SignUp --> Login
-    Login --> Dashboard["📊 User Dashboard (frontend/dashboard.html)"]
+    Login --> Dashboard["📊 User Dashboard (FE/src/pages/Dashboard.jsx)"]
 
     Dashboard --> ActionChoice{"Report Action"}
-    ActionChoice -->|"Lost an item"| FormLost["📋 Fill Lost Report (frontend/post-item.html?type=lost)"]
-    ActionChoice -->|"Found an item"| FormFound["📋 Fill Found Report (frontend/post-item.html?type=found)"]
+    ActionChoice -->|"Lost an item"| FormLost["📋 Fill Lost Report (FE/src/pages/PostItem.jsx?type=lost)"]
+    ActionChoice -->|"Found an item"| FormFound["📋 Fill Found Report (FE/src/pages/PostItem.jsx?type=found)"]
 
     FormLost --> SubmitReport["📤 Submit Form"]
     FormFound --> SubmitReport
@@ -209,16 +209,16 @@ flowchart TD
     ShowBEAlert --> SubmitReport
 
     BEValidate -->|"Valid"| SaveDB[("💾 Save to MongoDB Atlas (201 Created)")]
-    SaveDB --> SyncUI["🔄 Redirect & Refresh Reports (frontend/browse.html)"]
+    SaveDB --> SyncUI["🔄 Redirect & Refresh Reports (FE/src/pages/BrowseItems.jsx)"]
 
-    SyncUI --> RunMatcher["🧠 Run Smart Match Engine (frontend/js/matches.js)"]
+    SyncUI --> RunMatcher["🧠 Run Smart Match Engine (FE/src/utils/matching.js)"]
     RunMatcher --> ScoreCheck{"Potential Match Found? (Score > 0)"}
 
     ScoreCheck -->|"No Match Yet"| WaitState["⏳ Report Stored as Open: Wait for New Reports"]
-    WaitState --> BrowseCatalog["🔍 Check Catalog Later (frontend/browse.html)"]
+    WaitState --> BrowseCatalog["🔍 Check Catalog Later (FE/src/pages/BrowseItems.jsx)"]
     BrowseCatalog --> RunMatcher
 
-    ScoreCheck -->|"Match Found: Score 1-10"| ViewMatches["🎯 View Match Suggestions (frontend/matches.html)"]
+    ScoreCheck -->|"Match Found: Score 1-10"| ViewMatches["🎯 View Match Suggestions (FE/src/pages/MatchSuggestions.jsx)"]
     ViewMatches --> SubmitClaim["📝 Submit Ownership Claim Modal (Claim Notes / Proof)"]
     SubmitClaim --> ManualVerify["🤝 Manual Campus Contact & Finder Verification"]
     ManualVerify --> RecoverItem(["✅ Item Recovered & Status Updated to Returned"])
@@ -305,7 +305,9 @@ The backend exposes standardized JSON REST endpoints mounted under `/api`:
 ```text
 Campus-Lost-And-Found/
 ├── CE1/                          # Original Vanilla HTML/CSS/JS Frontend (recovered from Git)
+│   ├── .vscode/                  # Live Server configuration
 │   ├── css/style.css
+│   ├── docs/                     # Phase 1 integration notes
 │   ├── js/                       # Vanilla JS modules & API integration
 │   ├── screenshots/
 │   ├── *.html                    # Original static pages
@@ -313,6 +315,7 @@ Campus-Lost-And-Found/
 ├── CE2/                          # Node.js/Express MVC REST API
 │   ├── config/                   # db.js, jwt.js
 │   ├── controllers/              # authController.js, healthController.js, itemController.js
+│   ├── docs/                     # BACKEND_MASTER_PLAN.md and issues/
 │   ├── middleware/               # authMiddleware.js, errorHandler.js, notFoundHandler.js
 │   ├── models/                   # Item.js, User.js
 │   ├── postman/                  # Campus-Lost-And-Found.postman_collection.json
@@ -322,6 +325,7 @@ Campus-Lost-And-Found/
 │   ├── .gitignore
 │   ├── app.js                    # Serves /api and FE/dist SPA fallback
 │   ├── package.json
+│   ├── package-lock.json
 │   ├── README.md
 │   └── server.js
 ├── FE/                           # React + Vite Frontend Application
@@ -337,11 +341,9 @@ Campus-Lost-And-Found/
 │   │   └── main.jsx
 │   ├── index.html
 │   ├── package.json
+│   ├── package-lock.json
 │   ├── vite.config.js
 │   └── README.md
-├── docs/
-│   └── BACKEND_MASTER_PLAN.md
-├── issues/
 ├── netlify.toml                  # Netlify configuration (base = "FE", publish = "dist")
 ├── .gitignore
 └── README.md
