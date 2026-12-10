@@ -91,7 +91,7 @@ Because the frontend is built using standard web technologies (HTML, CSS, JavaSc
 ### Option 1: Using VS Code Live Server
 1. Open the repository in VS Code.
 2. Right-click on [`CE1/index.html`](./index.html) and select **Open with Live Server**.
-3. Live Server will serve the frontend from `http://127.0.0.1:5501/CE1/` (or port configured in `.vscode/settings.json`).
+3. Live Server will serve the frontend from `http://127.0.0.1:5501/` (configured in [`CE1/.vscode/settings.json`](./.vscode/settings.json)).
 
 ### Option 2: Using Node `serve`
 Run from the repository root:
